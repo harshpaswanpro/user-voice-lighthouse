@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The listening lighthouse</title>
+<meta name="description" content="118 real unhappy app reviews as boats calling in the dark. Turn the beam, hear them, and write the reply that brings them in.">
+<style>
+:root{--night:#07131f;--deep:#0c2233;--lamp:#ffd27a;--ink:#1d2a33;--paper:#f3ead6;--rule:#d9ccaf;--soft:#66584a;--mist:#b9cad6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#eaf1f5;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+#sea{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:linear-gradient(#0a1828,#17384a 48%,#06121c 50%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl.held{cursor:grabbing}
+#sea::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#06121ccc,#06121c66 34%,transparent 56%);transition:opacity .8s}
+#sea.on::after{opacity:0}
+.over{position:absolute;pointer-events:none;z-index:1}
+.over>*{pointer-events:auto}
+#intro{left:clamp(20px,6vw,84px);top:50%;transform:translateY(-54%);max-width:480px}
+#intro h1{font-size:clamp(2.3rem,5.4vw,4.1rem);text-shadow:0 2px 24px #000a}
+#intro p{font-size:1.08rem;color:#dbe6ec;margin:16px 0 24px;text-shadow:0 1px 10px #000}
+.go{background:var(--lamp);color:#2a1c04;border:0;border-radius:4px;padding:13px 22px;font-weight:650}
+.go:hover{background:#ffe1a3}
+.line{background:none;border:0;border-bottom:1px solid currentColor;padding:6px 2px;margin-left:18px}
+#views{right:18px;top:16px;display:flex;gap:2px;background:#07131fc9;border-radius:4px;padding:3px}
+#views button{white-space:nowrap;background:none;border:0;border-radius:3px;padding:8px 13px;font-size:.92rem}
+#views button[aria-pressed=true]{background:#eaf1f5;color:#0b1a26}
+#name{left:20px;top:20px;font-family:Georgia,serif;font-size:1.12rem;text-shadow:0 1px 8px #000}
+#slip{left:20px;bottom:20px;width:min(380px,calc(100% - 40px));background:var(--paper);color:var(--ink);border-radius:3px;padding:18px 20px 16px;box-shadow:0 12px 40px #0008;max-height:calc(100% - 90px);overflow:auto}
+#slip h2{font-size:1.42rem}
+#slip p{margin:7px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;box-shadow:inset 0 0 0 1px #0004}
+.small{font-size:.9rem;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:4px;padding:9px 14px;font-size:.95rem}
+.b:hover{background:#34495a}
+.b.w{background:none;color:var(--ink)}
+.b.w:hover{background:#0000000f}
+blockquote{margin:10px 0;font:italic 1.2rem/1.38 Georgia,serif}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:#fffaf0;border:1px solid #a3947a;border-radius:3px;padding:9px}
+textarea{min-height:92px;resize:vertical}
+#probs{margin:9px 0 0;padding-left:19px;font-size:.93rem;color:#8c2c1d}
+#probs.ok{color:#276038;list-style:none;padding:0}
+#time{right:18px;bottom:20px;width:min(420px,calc(100% - 440px));min-width:250px;background:#07131fc9;border-radius:4px;padding:9px 14px;font-size:.92rem;display:flex;align-items:center;gap:12px}
+#time button{background:none;border:1px solid #9fb4c2;border-radius:4px;padding:5px 12px;white-space:nowrap}
+#time input{flex:1;min-width:60px;accent-color:var(--lamp)}
+#night{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font-size:.88rem;background:#07131fd6;padding:3px 9px;border-radius:3px;white-space:nowrap;will-change:transform}
+#home{color:var(--lamp)}
+[hidden]{display:none!important}
+#book{background:var(--paper);color:var(--ink);padding:64px 0 80px}
+.page{max-width:980px;margin:0 auto;padding:0 24px}
+#book h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:58px;max-width:22em}
+#book h2:first-child{margin-top:0}
+#book p{max-width:66ch}
+.bars{margin:22px 0;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;background:none;border:0;padding:3px 0;text-align:left;color:inherit;width:100%}
+.bar:hover .t{text-decoration:underline}
+.track{display:flex;gap:2px;height:28px}
+.track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.86rem;min-width:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
+.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 34px;margin-top:22px}
+.steps h3{font-size:1.2rem;margin-bottom:6px}
+.steps p{margin:0}
+#read{margin-top:12px;min-height:3.2em}
+.scroll{overflow:auto;max-height:420px;border:1px solid var(--rule);margin-top:14px;background:#fffaf0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{position:sticky;top:0;background:#fffaf0}
+summary{cursor:pointer;font-family:Georgia,serif;font-size:1.2rem;margin-top:44px}
+a{color:#1f5f77}
+@media(max-width:900px){#time{width:auto;left:18px;bottom:auto;top:66px;right:18px;min-width:0}#views button{padding:7px 9px}}
+@media(max-width:620px){#name{display:none}#views{left:18px;right:18px;justify-content:space-between}#slip{left:0;right:0;bottom:0;width:100%;border-radius:10px 10px 0 0;max-height:62%}.bar{grid-template-columns:1fr;gap:3px}#intro{right:20px}#views button{font-size:.84rem;padding:7px 6px}.line{margin:14px 0 0;display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section id="sea" aria-label="Lighthouse at night">
+<canvas id="gl" tabindex="0" role="application" aria-label="3D sea. Left and right arrows turn the beam, up and down tilt it, N finds the next most urgent boat, Enter reads it."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div class="over" id="name" hidden>The listening lighthouse</div>
+<div class="over" id="intro">
+<h1>118 people are calling in the dark</h1>
+<p>Each boat is one unhappy review of an English-speaking app. The farther out it is, the farther that person is from an answer. Turn the lamp and bring them in.</p>
+<button class="go" id="start">Take the night watch</button><button class="line" id="toBook">Read the logbook</button>
+</div>
+<div class="over" id="views" role="group" aria-label="Camera">
+<button data-v="lamp">Lamp room</button><button data-v="gull">Gull's view</button><button data-v="shore">Water level</button><button id="snd" aria-pressed="false">Sound</button>
+</div>
+<div class="over" id="slip" aria-live="polite" hidden></div>
+<div class="over" id="time" hidden><button id="play">Replay 65 nights</button><input id="scrub" type="range" min="0" step="0.05" aria-label="Night"><span id="night"></span></div>
+</section>
+<section id="book"><div class="page" id="log"></div></section>
+</main>
+<script>
+const D={"topics":[{"key":"money","name":"Payments and refunds","owner":"Billing","next":"Find the payment, then say what happens and by when"},{"key":"price","name":"Price and free limits","owner":"Growth","next":"Say plainly what is free and what is not"},{"key":"tutor","name":"AI tutor and calls","owner":"Speech team","next":"Get the phone model, time of call and what was misheard; log one bug"},{"key":"lessons","name":"Lesson level and content","owner":"Learning team","next":"Point to Profile > Settings > difficulty, then ask what they already know"},{"key":"broken","name":"App not working","owner":"App team","next":"Get app version, phone model and the last screen; log one bug"},{"key":"idea","name":"Ideas","owner":"Product","next":"Thank them, log it once, and tell them if it ships"},{"key":"vague","name":"No reason given","owner":"Support","next":"Ask one easy question, not for an essay"},{"key":"praise","name":"Happy words with few stars","owner":"Support","next":"Thank them and ask if the star rating was a slip"}],"replies":{"answers":"Answered in the reply","passed_on":"Passed to the team","priority":"Given a priority contact","details_by_email":"Asked to write in","asks_rating":"Asked to raise the rating","":"No reply"},"start":"2026-10-18","nights":65,"boats":[[1,64,1,2,1,0,"answers",1,0,3],[2,63,1,3,0,0,"details_by_email",1,0,0],[6,62,1,2,1,0,"details_by_email",1,0,3],[7,61,1,5,0,0,"details_by_email",2,0,0],[8,61,1,0,1,1,"priority",2,0,9],[9,61,1,2,1,0,"details_by_email",2,0,3],[10,61,1,2,1,0,"details_by_email",2,0,3],[11,60,1,4,0,0,"details_by_email",1,0,1],[16,60,1,0,1,1,"details_by_email",0,2,9],[17,59,2,2,0,0,"answers",1,4,1],[18,59,2,5,0,0,"passed_on",1,3,0],[19,59,1,0,0,0,"details_by_email",1,0,3],[23,58,1,0,1,0,"details_by_email",1,2,5],[24,58,1,6,0,0,"details_by_email",1,1,0],[25,58,1,3,0,0,"answers",1,1,0],[26,58,1,3,0,0,"details_by_email",0,1,0],[29,57,1,6,0,0,"details_by_email",1,1,0],[31,56,1,0,1,0,"details_by_email",1,1,5],[32,56,1,4,0,0,"details_by_email",1,3,1],[33,56,3,2,0,0,"details_by_email",1,0,1],[34,56,1,6,0,0,"details_by_email",1,2,0],[36,55,2,6,1,0,"details_by_email",2,1,2],[38,55,1,4,0,0,"details_by_email",2,3,1],[39,55,1,3,1,0,"details_by_email",2,2,2],[41,54,1,6,0,0,"details_by_email",3,0,0],[42,53,1,3,1,0,"answers",4,0,2],[45,53,2,6,0,0,"details_by_email",0,0,0],[46,53,2,1,0,0,"",null,0,0],[47,52,1,2,0,0,"details_by_email",1,0,1],[48,52,1,3,1,0,"answers",1,25,4],[49,52,1,6,0,0,"details_by_email",0,0,0],[50,52,1,0,1,1,"details_by_email",0,9,9],[53,50,1,4,0,0,"details_by_email",1,0,1],[54,50,3,7,0,0,"asks_rating",1,0,0],[56,50,2,3,0,0,"details_by_email",0,1,0],[59,49,3,3,0,0,"answers",1,9,0],[64,48,3,3,0,0,"details_by_email",2,4,0],[65,47,2,1,0,0,"passed_on",0,0,0],[66,47,1,2,0,0,"details_by_email",0,0,1],[67,46,1,6,0,1,"details_by_email",0,0,4],[69,45,1,6,0,0,"details_by_email",1,0,0],[71,44,1,0,1,0,"answers",0,0,5],[73,43,3,3,0,0,"passed_on",1,0,0],[74,43,1,4,0,0,"details_by_email",1,0,1],[76,43,1,1,0,0,"answers",1,0,0],[78,42,2,2,1,0,"details_by_email",1,14,5],[80,42,3,3,1,1,"priority",1,18,8],[88,40,3,3,0,0,"answers",0,0,0],[94,39,1,6,0,0,"details_by_email",1,0,0],[101,38,2,1,0,0,"details_by_email",2,1,0],[102,38,1,2,1,1,"details_by_email",2,50,9],[113,37,1,4,1,0,"details_by_email",0,2,3],[138,35,3,6,0,0,"details_by_email",1,0,0],[141,34,1,1,0,0,"answers",2,0,0],[145,34,1,2,0,0,"details_by_email",2,0,1],[153,34,1,3,0,0,"details_by_email",2,0,0],[155,33,1,1,0,0,"answers",3,0,0],[164,33,3,5,0,0,"passed_on",0,0,0],[177,32,1,3,0,0,"details_by_email",0,0,0],[184,31,1,6,0,0,"details_by_email",1,0,0],[200,30,1,4,1,0,"details_by_email",1,0,3],[214,29,3,0,1,1,"priority",1,6,9],[224,29,1,3,1,0,"details_by_email",0,2,2],[225,29,1,2,1,0,"details_by_email",0,30,5],[259,26,1,6,0,1,"details_by_email",null,3,4],[264,26,3,2,0,0,"details_by_email",3,0,1],[265,26,1,6,0,0,"details_by_email",0,1,0],[274,26,1,3,1,0,"details_by_email",0,0,2],[276,25,1,2,1,0,"details_by_email",1,24,5],[290,24,1,2,0,0,"details_by_email",1,4,1],[292,24,1,3,0,1,"details_by_email",null,8,4],[293,24,3,2,0,0,"passed_on",1,0,1],[295,24,1,6,0,0,"details_by_email",1,0,0],[300,24,3,7,0,0,"asks_rating",0,3,0],[301,23,3,7,0,0,"asks_rating",1,1,0],[310,23,1,6,0,0,"details_by_email",0,0,0],[314,23,1,2,0,0,"details_by_email",0,1,1],[317,22,1,4,0,0,"details_by_email",1,0,1],[319,22,1,3,1,0,"details_by_email",1,2,2],[323,22,1,4,0,0,"details_by_email",0,1,1],[329,21,1,6,0,0,"details_by_email",1,0,0],[333,20,2,7,0,0,"asks_rating",2,0,0],[335,20,3,7,0,0,"asks_rating",2,1,0],[339,20,3,7,0,0,"asks_rating",2,0,0],[361,17,3,7,0,0,"asks_rating",1,0,0],[370,16,2,6,0,0,"details_by_email",0,0,0],[374,16,3,4,0,0,"details_by_email",0,0,1],[375,16,2,1,0,0,"details_by_email",0,0,0],[377,16,3,7,0,0,"asks_rating",0,1,0],[381,16,3,7,0,0,"asks_rating",0,0,0],[383,15,1,2,1,0,"answers",null,1,3],[392,15,2,7,0,0,"asks_rating",0,0,0],[397,14,1,1,0,0,"answers",1,1,0],[399,14,3,7,0,0,"asks_rating",1,1,0],[415,13,1,0,1,1,"details_by_email",null,21,11],[420,12,1,7,0,0,"asks_rating",3,1,0],[422,12,3,1,0,0,"answers",3,1,0],[438,11,1,1,0,0,"answers",1,1,0],[450,11,1,4,0,0,"details_by_email",0,1,1],[453,10,3,7,0,0,"asks_rating",1,0,0],[461,10,1,6,0,0,"details_by_email",0,1,0],[468,9,2,3,0,0,"details_by_email",0,0,0],[469,9,3,1,0,0,"details_by_email",0,0,0],[473,9,2,3,0,0,"answers",0,0,0],[477,9,1,0,1,1,"priority",0,14,11],[480,8,1,7,0,0,"asks_rating",1,0,0],[486,8,1,0,1,0,"priority",0,1,5],[492,7,1,1,0,0,"answers",1,1,0],[503,7,1,1,1,0,"details_by_email",1,1,2],[521,5,1,2,1,0,"details_by_email",0,6,3],[524,5,1,1,0,0,"answers",0,1,0],[530,5,1,6,0,0,"answers",0,1,0],[540,4,1,7,0,0,"asks_rating",0,0,0],[546,3,1,6,0,0,"details_by_email",1,0,0],[548,3,3,0,0,0,"details_by_email",0,0,3],[549,3,3,7,0,0,"asks_rating",0,0,0],[561,2,1,6,0,0,"details_by_email",0,0,0],[586,0,1,0,1,1,"priority",0,0,9]],"practice":[{"topic":"money","stars":1,"paid":true,"contacted_before":true,"says":"I bought a year by mistake and wrote to you within the hour. That was nine days ago. Nobody has answered.","model":"You asked for this refund within an hour and should not have waited nine days. I passed your payment to Billing today. I will reply here by Friday with their answer."},{"topic":"tutor","stars":1,"paid":true,"contacted_before":true,"says":"Every call starts again after two minutes. I have told you since day one.","model":"A call that restarts after two minutes is no use for practice. I logged it for our speech team today. Tell me your phone model here and I will update you by Thursday."},{"topic":"broken","stars":1,"paid":true,"contacted_before":false,"says":"It worked until I paid. Now it sticks on the loading screen.","model":"That is the worst moment for an app to get stuck. Please update it and restart your phone. If the loading screen stays, tell me your phone model and I will log it today."},{"topic":"lessons","stars":2,"paid":false,"contacted_before":false,"says":"I already work in English. Every lesson teaches me to say hello. Where is the hard part?","model":"You are well past hello! Open Profile, then Settings, and raise the difficulty level. If it still feels too easy, which would stretch you more: meetings, debates or exams?"},{"topic":"tutor","stars":2,"paid":false,"contacted_before":false,"says":"I say thirty. It hears dirty. Every single time.","model":"Thirty and dirty: that would annoy me too. Check that the app may use your microphone, then try one call with headphones. If it still hears the wrong word, tell me your phone model."},{"topic":"money","stars":1,"paid":true,"contacted_before":false,"says":"I was charged twice this month. What do I do?","model":"Two charges in one month is not right. Open Google Play, then your payment history, and tell me the two dates. Do not post your card number. I will pass it to Billing today."},{"topic":"price","stars":1,"paid":false,"contacted_before":false,"says":"Three lessons, then a payment screen. Just say it is not free.","model":"Fair point. The first lessons are free and the full plan is paid. We should say so before lesson one, and I passed that on today."},{"topic":"vague","stars":1,"paid":false,"contacted_before":false,"says":"Total waste of time.","model":"I would like to know where we lost you. Was it the lessons, the calls or the payment? One word is enough."},{"topic":"idea","stars":3,"paid":false,"contacted_before":false,"says":"Can I practise with a Scottish accent? That is how my boss talks.","model":"A Scottish tutor is a useful idea, and I logged the suggestion with our product team today. Which words does your boss say that are hardest to catch?"},{"topic":"praise","stars":2,"paid":false,"contacted_before":false,"says":"Good app. It helps me every day.","model":"Thank you, that made our day! You gave two stars. If that was a slip, you can edit it on this page. If not, what is missing?"}],"reply":{"most_characters":350,"names_it":{"money":"refund|payment|charge|plan|subscription|money|cancel","price":"free|price|cost|plan|premium|pay","tutor":"call|tutor|mic|hear|heard|speech|repeat|correct|score","lessons":"lesson|level|basic|beginner|difficulty|advanced|content","broken":"crash|stuck|open|load|screen|slow|clos|version|update","idea":"idea|suggest|feature|add","vague":"which|what|lesson|call|payment","praise":"thank"}},"patterns":{"WRITE_AGAIN":"(e-?mail|write|reach out|contact|drop|message|send).{0,40}(\\bus\\b|support|@)","NEXT_STEP":"\\b(tap|open|go to|settings|switch|turn (on|off)|update|restart|reinstall|check|try|tell (me|us)|which|what)\\b|\\?","WHEN":"\\b(today|tonight|tomorrow|now|by (mon|tues|wednes|thurs|fri|satur|sun)day|within|in \\d+ (minutes?|hours?|days?)|hours?|already)\\b","STOCK":"(sorry|apolog\\w+) for (the|any) (inconvenience|trouble)|valued (user|customer)|(value|appreciate) your feedback|smooth and easy|dear (user|customer)","BLAME":"you (should have|failed|forgot|must have)|as (already |previously )?(mentioned|stated|explained)|your (fault|mistake)|calm down","SECRETS":"\\b(password|otp|pin|cvv|card number|full card)\\b","NEVER":"(never|don't|do not|no need to) (send|share|post)","PROMISE":"(we|i)('ll| will| have|'ve)( now)?( be)? (refund|process(ed)? your refund)|refund (is|has been) (approved|done)|guarantee"},"rules":{"topics":{"money":["refund","deduct","charged","cobr(aron|o\\b)","cancel","balikin|kembalikan","reembols","payment (part|fail|issue|detail)","(return|give).{0,12}my money","(not|n.t).{0,12}show.{0,14}(subscription|premium|plan|update)","accident(al)?ly (purchased|bought)","रिफंड|पैसे"],"price":["expensive","\\bprices?\\b","free trial","(asks?|asking|asked).{0,15}(money|subscription|payment)","^charges","de pago","\\bmahal\\b","\\bcar[oa]\\b","comes at a cost","every ?thing.{0,15}(paid|cost)"],"tutor":["\\bmic\\b|microphone","recogni[sz]","(not|n.t|never|nor).{0,20}(understand|correct)","no entiende","misunders","repeat.{0,30}(same|question)","same (sentence|question|topic)","\\bcall\\b.{0,60}(reset|cut|minute|useless|bad|experience)","(fake|wrong|false) (scor|correct)","\\bscor(e|es|ing)\\b","recording","transcrib"],"lessons":["beginner","\\bbasic","\\b[ABC][12]\\b","intermediate|advanced","(no|not|tidak ada|gk ada).{0,10}update","same (reading|lesson)","outdated","pelajaran","no te ofrecen","personali[sz]ed","\\blessons?\\b","\\bcourse","pre.?recorded"],"broken":["\\bbugs?\\b|buggy","crash","stuck","\\bslow\\b","(not|n.t|stop|stopped) (working|open|load)|not able to (load|open)","went wrong","technical issue","automatically.{0,14}clos","unusable","glitch","\\bloading\\b","(tidak|gak|ga) bisa","take too long"],"idea":["suggest","\\bsaran\\b","please (add|improve)","would be (nice|better)","feature to","sugeren"]},"flags":{"contacted_before":["(sent|send|write|wrote|written).{0,20}(mail|support|founder)","\\be?-?mailed\\b","\\bcontacted\\b","reported (this|the|it)","(no|not|n.t).{0,16}(repl(y|ied)|respon)","already (share|sent|told|contact)","my reports","barely.{0,12}respon"],"paid":["\\bi( have| had)?( already)? (paid|bought|purchased|took|taken|subscribed)","after (the )?payment","paid for","my (subscription|hard|\\S*1,\\d{3})","premium (client|now)|the premium","pro (subscription|version)","bayar pro","took its? subscription","when i subscribed","deducted|cobraron|charged me"]}},"points":{"contacted_before":4,"money":3,"paid":2,"not_working":1,"seen_by_many":2},"s":{"read":600,"from":"2026-10-16","to":"2026-12-21","happy":482,"unhappy":118,"answered":117,"median_wait_days":1,"within_a_day":91,"longest_wait_days":4,"waits_known":113,"with_a_reason":80,"topics":{"vague":22,"lessons":20,"tutor":19,"praise":16,"price":14,"money":13,"broken":11,"idea":3},"replies":{"details_by_email":71,"answers":19,"asks_rating":16,"priority":6,"passed_on":5,"":1},"reason_replies":{"details_by_email":50,"answers":18,"priority":6,"passed_on":5,"":1},"by_topic":{"money":{"details_by_email":7,"priority":5,"answers":1},"price":{"answers":8,"details_by_email":4,"":1,"passed_on":1},"tutor":{"details_by_email":15,"answers":3,"passed_on":1},"lessons":{"details_by_email":12,"answers":6,"passed_on":1,"priority":1},"broken":{"details_by_email":11},"idea":{"passed_on":2,"details_by_email":1},"vague":{"details_by_email":21,"answers":1},"praise":{"asks_rating":16}},"say_they_pay":32,"contacted_before":12,"contacted_and_answered_after":9,"told_to_write_again":4,"given_priority_contact":5,"rules":{"unseen":49,"topic_right":31,"topic_named":10,"named_right":8,"contacted_right":49,"paid_right":43}}};
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HUE={money:"#ff8f6b",price:"#f3cf52",tutor:"#6fd0ff",lessons:"#b79bff",broken:"#ff5d73",idea:"#79e297",vague:"#c9d3db",praise:"#ff9fe0"};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const TOPIC=D.topics,COL=TOPIC.map(t=>rgb(HUE[t.key]));
+/* ---------- where each boat lies: bearing is the topic, distance is what the reply did ---------- */
+const RING={answers:[27,35],priority:[42,48],passed_on:[42,50],asks_rating:[56,63],details_by_email:[72,98],"":[108,112]};
+const HARBOUR=Math.PI,GAP=.62,SLICE=(Math.PI*2-GAP)/TOPIC.length;
+const bearing=t=>HARBOUR+GAP/2+SLICE*(t+.5);
+const noise=n=>{const x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
+const boats=D.boats.map(b=>({id:b[0],night:b[1],stars:b[2],topic:b[3],pays:b[4],before:b[5],reply:b[6],wait:b[7],helpful:b[8],points:b[9],home:0,x:0,z:0,seen:0}));
+{const put=[];for(const b of boats){const[r0,r1]=RING[b.reply];let best=null,far=-1;
+ for(let k=0;k<60;k++){const a=bearing(b.topic)+(noise(b.id+k*7.3)-.5)*SLICE*.84,r=r0+noise(b.id*3.1+k*2.7)*(r1-r0),x=Math.sin(a)*r,z=-Math.cos(a)*r;
+  const near=Math.min(...put.map(q=>Math.hypot(q.x-x,q.z-z)),40);if(near>far){far=near;best={x,z,a,r}}}
+ Object.assign(b,{tx:best.x,tz:best.z,a:best.a,r:best.r});put.push({x:best.x,z:best.z})}}
+/* ---------- small matrix kit ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];return o};
+const persp=(f,as,n,r)=>{const t=1/Math.tan(f/2);return new Float32Array([t/as,0,0,0,0,t,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0])};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+const look=(e,c)=>{const z=unit(sub(e,c)),x=unit(cross([0,1,0],z)),y=cross(z,x);return{m:new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]),x,y,z}};
+const wave=(x,z,t)=>.38*Math.sin(x*.11+t*.9)+.3*Math.sin(z*.13-t*.7+x*.05)+.16*Math.sin((x+z)*.31+t*1.6);
+/* ---------- meshes: position, normal, colour, tint (1 takes the topic colour, -1 glows) ---------- */
+function mesh(){const v=[];const tri=(a,b,c,col,tint=0)=>{const n=unit(cross(sub(b,a),sub(c,a)));for(const p of[a,b,c])v.push(...p,...n,...col,tint)};
+ const quad=(a,b,c,d,col,t)=>{tri(a,b,c,col,t);tri(a,c,d,col,t)};
+ const box=(x,y,z,w,h,d,col,t)=>{const a=x-w/2,b=x+w/2,c=y,e=y+h,f=z-d/2,g=z+d/2;quad([a,c,g],[b,c,g],[b,e,g],[a,e,g],col,t);quad([b,c,f],[a,c,f],[a,e,f],[b,e,f],col,t);quad([b,c,g],[b,c,f],[b,e,f],[b,e,g],col,t);quad([a,c,f],[a,c,g],[a,e,g],[a,e,f],col,t);quad([a,e,g],[b,e,g],[b,e,f],[a,e,f],col,t)};
+ const drum=(r0,y0,r1,y1,col,t=0,n=20)=>{for(let i=0;i<n;i++){const p=i/n*6.28319,q=(i+1)/n*6.28319,P=(r,y,a)=>[Math.sin(a)*r,y,Math.cos(a)*r];quad(P(r0,y0,p),P(r0,y0,q),P(r1,y1,q),P(r1,y1,p),col,t)}};
+ return{v,tri,quad,box,drum}}
+function boatMesh(){const m=mesh(),W=[.86,.84,.78],H=[.2,.27,.33];
+ const top=[[-1.7,.62,-.66],[.5,.62,-.78],[2.2,.85,0],[.5,.62,.78],[-1.7,.62,.66]],low=[[-1.4,-.4,-.4],[.4,-.4,-.45],[1.5,-.3,0],[.4,-.4,.45],[-1.4,-.4,.4]];
+ for(let i=0;i<5;i++){const j=(i+1)%5,mid=k=>top[k].map((c,q)=>c*.72+low[k][q]*.28);m.quad(low[j],low[i],mid(i),mid(j),H);m.quad(mid(j),mid(i),top[i],top[j],W,1)}
+ for(let i=1;i<4;i++)m.tri(top[0],top[i+1],top[i],[.5,.38,.26]);
+ m.box(-.5,.6,0,1.2,.85,.85,W);m.box(-.5,1.45,0,1.4,.12,1.02,W,1);m.box(.12,.85,0,.05,.36,.6,[1,.86,.55],-1);
+ m.box(.62,.6,0,.09,2.5,.09,[.45,.35,.27]);m.tri([.56,3,0],[.56,1.15,0],[-1.2,1.65,0],W,1);m.tri([.56,3,0],[-1.2,1.65,0],[.56,1.15,0],W,1);return m.v}
+function landMesh(){const m=mesh(),white=[.9,.88,.82],red=[.72,.2,.17],rock=[.27,.3,.33];
+ for(const[k,[r0,y0,r1,y1]]of[[9,-2,7.4,.7],[7.4,.7,4.8,2.2],[4.8,2.2,3.1,2.7]].entries())for(let i=0;i<13;i++){const P=(r,y,j,s)=>{const a=(j%13)/13*6.28319,q=r*(1+.24*(noise(j%13*5+s*17)-.5));return[Math.sin(a)*q,y+.8*(noise(j%13*3+s*9)-.5),Math.cos(a)*q]};const c=rock.map(v=>v*(.8+.4*noise(i+k*13)));m.tri(P(r0,y0,i,k),P(r0,y0,i+1,k),P(r1,y1,i+1,k+1),c);m.tri(P(r0,y0,i,k),P(r1,y1,i+1,k+1),P(r1,y1,i,k+1),c)}
+ m.drum(3.1,2.7,0,2.8,rock);
+ const R=y=>2.35-(y-2.5)*.085;for(let i=0;i<5;i++){const y=2.5+i*1.8;m.drum(R(y),y,R(y+1.8),y+1.8,i%2?red:white)}
+ m.drum(1.6,11.5,2.7,11.7,white);m.drum(2.7,11.7,0,11.75,[.35,.36,.38]);m.drum(1.15,11.7,1.15,13.6,[1,.83,.46],-1,10);m.drum(1.6,13.6,0,14.9,red);
+ m.drum(2.62,12.62,2.62,12.72,[.12,.14,.16]);m.drum(2.62,12.2,2.62,12.25,[.12,.14,.16]);for(let i=0;i<14;i++){const a=i/14*6.283;m.box(Math.sin(a)*2.62,11.7,Math.cos(a)*2.62,.07,1.02,.07,[.12,.14,.16])}
+ for(const[x,z]of[[3.4,2.2]]){m.box(x,1.5,z,2.6,1.7,2,white);m.box(x,3.2,z,2.9,.35,2.3,red);m.box(x+.2,2.2,z+1.02,.5,.6,.04,[1,.8,.42],-1);m.box(x-.7,2.2,z+1.02,.5,.6,.04,[1,.8,.42],-1)}
+ /* harbour, on the bearing PI, which is +z */
+ for(let i=0;i<9;i++)m.box(0,.75,8+i*2,2.4,.24,1.9,[.42,.33,.25]);for(let i=0;i<5;i++)for(const x of[-1.1,1.1])m.box(x,-1.4,8+i*4,.24,2.4,.24,[.3,.24,.2]);
+ m.box(0,.7,26,11,.3,2.4,[.42,.33,.25]);for(const x of[-5,5]){m.box(x,.9,26,.12,2.5,.12,[.25,.22,.2]);m.box(x,3.3,26,.4,.4,.4,[1,.85,.5],-1)}return m.v}
+function seaMesh(){const v=[],ix=[],A=120,N=96;for(let i=0;i<=N;i++){const r=i/N,q=2+r*32+r*r*r*330;for(let j=0;j<A;j++){const a=(j+(i%2)*.5)/A*6.28319;v.push(Math.sin(a)*q,Math.cos(a)*q)}}
+ for(let i=0;i<N;i++)for(let j=0;j<A;j++){const a=i*A+j,b=i*A+(j+1)%A,c=a+A,d=b+A;ix.push(a,c,b,b,c,d)}return{v,ix}}
+/* ---------- shaders ---------- */
+const COMMON=`precision highp float;uniform vec3 uEye;uniform float uT,uYaw,uBeam;
+const vec3 MOON=vec3(-.42,.36,-.83);
+float beamAt(vec3 p){float r=length(p.xz);float d=atan(p.x,-p.z)-uYaw;d=abs(mod(d+3.14159265,6.2831853)-3.14159265);float w=.055+1.6/max(r,4.);return uBeam*exp(-d*d/(w*w))*smoothstep(3.,16.,r)*(1.25/(1.+r*.012));}
+vec3 skyAt(vec3 d){float h=max(d.y,0.);vec3 c=mix(vec3(.105,.2,.27),vec3(.018,.045,.1),pow(h,.42));float m=max(dot(d,normalize(MOON)),0.);return c+vec3(.42,.5,.55)*pow(m,26.)*.22+vec3(1.,.96,.86)*smoothstep(.9993,.9996,m);}
+vec3 fog(vec3 c,float r){return mix(c,vec3(.1,.19,.255),1.-exp(-pow(r/190.,2.)));}`;
+const SKY_V=`attribute vec2 p;uniform vec3 uX,uY,uZ;uniform vec2 uF;varying vec3 d;void main(){d=uX*p.x*uF.x+uY*p.y*uF.y-uZ;gl_Position=vec4(p,.9999,1.);}`;
+const SKY_F=COMMON+`varying vec3 d;float h1(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55);}
+void main(){vec3 n=normalize(d);vec3 c=skyAt(n);vec3 g=floor(n*150.);float s=h1(g);vec3 f=fract(n*150.)-.5;if(s>.9955&&n.y>.02)c+=vec3(.8,.9,1.)*smoothstep(.34,.0,length(f))*(.45+.55*sin(uT*1.6+s*900.))*smoothstep(.02,.25,n.y);gl_FragColor=vec4(c,1.);}`;
+const SEA_V=COMMON+`attribute vec2 p;uniform mat4 uVP;varying vec3 w;varying vec3 n;void main(){float x=p.x,z=p.y;float k=smoothstep(190.,60.,length(p));
+float a=x*.11+uT*.9,b=z*.13-uT*.7+x*.05,c=(x+z)*.31+uT*1.6;float y=.38*sin(a)+.3*sin(b)+.16*sin(c);
+vec2 g=vec2(.0418*cos(a)+.015*cos(b)+.0496*cos(c),.039*cos(b)+.0496*cos(c));n=vec3(-g.x*k,1.,-g.y*k);w=vec3(x,y*k,z);gl_Position=uVP*vec4(w,1.);}`;
+const SEA_F=COMMON+`varying vec3 w;varying vec3 n;void main(){float r=length(w.xz);vec2 q=w.xz;float near=exp(-length(w-uEye)*.018);
+vec2 rip=vec2(sin(q.x*1.7+uT*2.1+q.y*.6)+sin(q.x*3.1-uT*2.7-q.y*1.9)*.6,sin(q.y*1.9-uT*1.8+q.x*.8)+sin(q.y*3.7+uT*2.4+q.x*2.2)*.6)*.075*near;
+vec3 N=normalize(n*vec3(2.4,1.,2.4)+vec3(rip.x,0.,rip.y));vec3 V=normalize(uEye-w);float fr=.03+.75*pow(1.-max(dot(N,V),0.),4.);
+vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 c=vec3(.012,.055,.082)+vec3(.0,.03,.035)*max(w.y,0.);c=mix(c,skyAt(R),fr);
+vec3 H=normalize(V+normalize(MOON));c+=vec3(.75,.85,.9)*pow(max(dot(N,H),0.),240.)*.7;
+float b=beamAt(w);vec3 L=normalize(vec3(0.,12.6,0.)-w);float sp=pow(max(dot(N,normalize(V+L)),0.),40.);c+=vec3(1.,.8,.45)*b*(.24+.3*max(dot(N,L),0.)+1.1*sp);
+float foam=smoothstep(11.5,8.,r+sin(q.x*2.+uT)*.5+sin(q.y*2.3-uT*1.3)*.5);c+=vec3(.35,.42,.45)*foam*.6;gl_FragColor=vec4(fog(c,r),1.);}`;
+const OBJ_V=COMMON+`attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform mat4 uVP;uniform vec4 uAt;uniform vec3 uTilt;uniform vec3 uTint;varying vec3 w;varying vec3 vn;varying vec3 vc;varying float gl;
+vec3 turn(vec3 v){float cy=cos(uAt.w),sy=sin(uAt.w);v.yz=vec2(v.y-v.z*uTilt.y,v.z+v.y*uTilt.y);v.xy=vec2(v.x-v.y*uTilt.x,v.y+v.x*uTilt.x);return vec3(cy*v.x+sy*v.z,v.y,-sy*v.x+cy*v.z);}
+void main(){vec3 q=turn(p*uTilt.z);w=q+uAt.xyz;vn=turn(n);vc=c.a>.5?uTint:c.rgb;gl=c.a<-.5?1.:0.;gl_Position=uVP*vec4(w,1.);}`;
+const OBJ_F=COMMON+`uniform float uLift;varying vec3 w;varying vec3 vn;varying vec3 vc;varying float gl;void main(){vec3 N=normalize(vn);vec3 c=vc*(vec3(.13,.17,.21)+vec3(.3,.36,.42)*max(dot(N,normalize(MOON)),0.)+uLift);
+vec3 L=normalize(vec3(0.,12.6,0.)-w);c+=vc*vec3(1.2,.95,.6)*beamAt(w)*(.35+.9*max(dot(N,L),0.));c=mix(c,vc,gl);gl_FragColor=vec4(fog(c,length(w.xz)*(1.-gl*.6)),1.);}`;
+const DOT_V=COMMON+`attribute vec3 p;attribute vec4 c;uniform mat4 uVP;uniform float uPx;varying vec4 k;void main(){k=c;gl_Position=uVP*vec4(p,1.);gl_PointSize=clamp(uPx*c.a/gl_Position.w,3.,260.);}`;
+const DOT_F=`precision highp float;varying vec4 k;void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*5.)*.5+exp(-d*d*55.)*1.1;gl_FragColor=vec4(k.rgb*a*smoothstep(1.,.75,d),1.);}`;
+const RAY_V=COMMON+`attribute vec3 p;uniform mat4 uVP;varying vec3 w;varying vec2 q;void main(){float s=sin(uYaw),c=cos(uYaw);q=vec2(p.x,p.z);float r=p.z;vec3 d=vec3(s,0.,-c),e=vec3(c,0.,s);w=vec3(0.,12.65,0.)+d*r+(p.y>.5?vec3(0.,1.,0.):e)*p.x*(.5+r*.075)-vec3(0.,1.,0.)*r*.075;gl_Position=uVP*vec4(w,1.);}`;
+const RAY_F=COMMON+`varying vec3 w;varying vec2 q;void main(){float a=exp(-q.x*q.x*4.5)*smoothstep(1.,3.,q.y)*exp(-q.y*.02)*.3;float dust=.8+.2*sin(w.x*.6+uT*.6)*sin(w.y*1.3-uT*.4+w.z*.5);float near=smoothstep(1.5,9.,length(w-uEye));gl_FragColor=vec4(vec3(1.,.83,.5)*a*dust*near*uBeam,1.);}`;
+/* ---------- start WebGL ---------- */
+const cv=$("#gl"),g=cv.getContext("webgl",{antialias:true,alpha:false,powerPreference:"high-performance"});
+let prog={},buf={},seaN=0,boatN=0,landN=0,rayN=0;
+function build(name,vs,fs,attrs){const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)&&!g.isContextLost())throw Error(name+": "+g.getShaderInfoLog(o));g.attachShader(P,o)}
+ g.linkProgram(P);const u={};for(let i=0,n=g.getProgramParameter(P,g.ACTIVE_UNIFORMS)||0;i<n;i++){const q=g.getActiveUniform(P,i).name;u[q]=g.getUniformLocation(P,q)}prog[name]={P,u,a:attrs.map(([q,n])=>[g.getAttribLocation(P,q),n])}}
+const store=(a,t=g.ARRAY_BUFFER)=>{const b=g.createBuffer();g.bindBuffer(t,b);g.bufferData(t,a,g.STATIC_DRAW);return b};
+function setup(){build("sky",SKY_V,SKY_F,[["p",2]]);build("sea",SEA_V,SEA_F,[["p",2]]);build("obj",OBJ_V,OBJ_F,[["p",3],["n",3],["c",4]]);build("dot",DOT_V,DOT_F,[["p",3],["c",4]]);build("ray",RAY_V,RAY_F,[["p",3]]);
+ buf.sky=store(new Float32Array([-1,-1,3,-1,-1,3]));const s=seaMesh();buf.sea=store(new Float32Array(s.v));buf.seaI=store(new Uint16Array(s.ix),g.ELEMENT_ARRAY_BUFFER);seaN=s.ix.length;
+ const b=boatMesh();buf.boat=store(new Float32Array(b));boatN=b.length/10;const l=landMesh();buf.land=store(new Float32Array(l));landN=l.length/10;
+ const r=[];for(const up of[0,1])for(let i=0;i<30;i++){const a=i*4.5,c=a+4.5;r.push(-1.4,up,a,1.4,up,a,1.4,up,c,-1.4,up,a,1.4,up,c,-1.4,up,c)}buf.ray=store(new Float32Array(r));rayN=r.length/3;buf.dot=g.createBuffer()}
+function use(name,b,common){const p=prog[name];g.useProgram(p.P);g.bindBuffer(g.ARRAY_BUFFER,b);const n=p.a.reduce((q,x)=>q+x[1],0);let o=0;for(let i=0;i<4;i++)g.disableVertexAttribArray(i);for(const[l,k]of p.a){if(l>=0){g.enableVertexAttribArray(l);g.vertexAttribPointer(l,k,g.FLOAT,false,n*4,o*4)}o+=k}
+ const u=p.u;if(u.uVP)g.uniformMatrix4fv(u.uVP,false,common.vp);if(u.uEye)g.uniform3fv(u.uEye,common.eye);if(u.uT)g.uniform1f(u.uT,common.t);if(u.uYaw)g.uniform1f(u.uYaw,yaw);if(u.uBeam)g.uniform1f(u.uBeam,lampOn);return u}
+/* ---------- state ---------- */
+let view="shore",yaw=bearing(0)+.5,pitch=-.17,wantYaw=null,wantPitch=null,lampOn=1,orbit=2.55,night=D.nights+5,playing=false,picked=null,started=false,saved=0,cam=null,T=0,last=0,shown=true,vp=null;
+const wrap=a=>{a=(a+Math.PI)%(Math.PI*2);return(a<0?a+Math.PI*2:a)-Math.PI};
+function target(){const as=cv.clientWidth/cv.clientHeight,tall=as<.8;
+ if(view==="lamp"){const f=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];const e=[Math.sin(yaw)*1.45,13.35,-Math.cos(yaw)*1.45];return{e,c:[e[0]+f[0]*20,e[1]+f[1]*20,e[2]+f[2]*20],f:tall?1.15:.95}}
+ if(view==="gull"){const h=tall?270:as<1.35?215:172;return{e:[0,h,h*.52],c:[as<1.35?0:-9,0,tall?34:as<1.35?14:6],f:.92}}
+ const r=tall?62:44;return{e:[Math.sin(orbit)*r,6.5,-Math.cos(orbit)*r],c:started||tall?[0,8,0]:[Math.cos(orbit)*11,8.5,Math.sin(orbit)*11],f:.8}}
+function place(b){const born=night-b.night;if(born<0)return false;let r=b.r,x=b.tx,z=b.tz;const w=b.wait===null?0:b.wait,k=b.reply===""?0:Math.min(1,Math.max(0,(born-w)/1.2));const e=k*k*(3-2*k),far=113;if(b.reply!==""){r=far+(b.r-far)*e;x=Math.sin(b.a)*r;z=-Math.cos(b.a)*r}
+ if(b.home>0){const q=b.home*b.home*(3-2*b.home),i=b.berth,hx=-4.6+(i%5)*2.3,hz=29.5+Math.floor(i/5)*3.4,mid=[Math.sin(b.a+(wrap(HARBOUR-b.a))*.5)*44,-Math.cos(b.a+(wrap(HARBOUR-b.a))*.5)*44];const u=1-q;x=u*u*x+2*u*q*mid[0]+q*q*hx;z=u*u*z+2*u*q*mid[1]+q*q*hz}
+ b.vx=x-b.x;b.vz=z-b.z;b.x=x;b.z=z;b.y=wave(x,z,T)+.1;return true}
+function project(p){const m=vp,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<.5)return null;return[(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5,.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5,w]}
+/* ---------- frame ---------- */
+const tags={};function tag(k,text,cls=""){if(!tags[k]){const e=document.createElement("div");e.className="tag "+cls;$("#tags").append(e);tags[k]=e}if(tags[k].dataset.t!==text){tags[k].dataset.t=text;tags[k].innerHTML=text}return tags[k]}
+function pin(e,p,dy=0){const q=p&&project(p),W=cv.clientWidth,H=cv.clientHeight;if(!q||q[0]<0||q[0]>1||q[1]<0||q[1]>1){e.hidden=true;return}e.hidden=false;const w=e.offsetWidth;e.style.transform=`translate(${Math.min(W-w-8,Math.max(8,q[0]*W-w/2))}px,${Math.max(W<900?112:64,q[1]*H-dy-e.offsetHeight/2)}px)`}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!shown||document.hidden||!prog.sea)return;
+ if(!calm)T+=dt;const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ if(playing){night+=dt*2.6;if(night>=D.nights+4){night=D.nights+4;playing=false;$("#play").textContent="Replay 65 nights"}$("#scrub").value=night;nightLabel()}
+ if(wantYaw!==null){const q=wrap(wantYaw-yaw),k=calm?1:1-Math.exp(-dt*3.4);yaw+=q*k;pitch+=(wantPitch-pitch)*k;if(Math.abs(q)<.002)wantYaw=null}
+ else if(view!=="lamp"&&!calm&&!picked)yaw+=dt*.32;
+ if(view==="shore"&&!calm&&!drag)orbit+=dt*.035;
+ const to=target();if(!cam||calm)cam=to;else{const k=1-Math.exp(-dt*(view==="lamp"&&cam.near?26:2.6));cam={e:cam.e.map((v,i)=>v+(to.e[i]-v)*k),c:cam.c.map((v,i)=>v+(to.c[i]-v)*k),f:cam.f+(to.f-cam.f)*k};cam.near=Math.hypot(...sub(cam.e,to.e))<1.2}
+ const as=W/H,L=look(cam.e,cam.c);vp=mul(persp(cam.f,as,.3,600),L.m);const C={vp,eye:cam.e,t:T};
+ g.viewport(0,0,W,H);g.disable(g.BLEND);g.depthMask(true);g.clear(g.DEPTH_BUFFER_BIT);g.disable(g.DEPTH_TEST);
+ let u=use("sky",buf.sky,C);const tf=Math.tan(cam.f/2);g.uniform3fv(u.uX,L.x);g.uniform3fv(u.uY,L.y);g.uniform3fv(u.uZ,L.z);g.uniform2f(u.uF,tf*as,tf);g.drawArrays(g.TRIANGLES,0,3);
+ g.enable(g.DEPTH_TEST);use("sea",buf.sea,C);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,buf.seaI);g.drawElements(g.TRIANGLES,seaN,g.UNSIGNED_SHORT,0);
+ u=use("obj",buf.land,C);g.uniform4f(u.uAt,0,0,0,0);g.uniform3f(u.uTilt,0,0,1);g.uniform3f(u.uTint,1,1,1);g.uniform1f(u.uLift,.22);g.drawArrays(g.TRIANGLES,0,landN);
+ u=use("obj",buf.boat,C);const dots=[];const size=view==="gull"?2:view==="lamp"?1.6:1.35;
+ for(const b of boats){if(b.sail){b.home=Math.min(1,b.home+dt*(calm?9:.16));if(b.home>=1)b.sail=false}
+  b.on=place(b);if(!b.on)continue;const rest=-b.a+(noise(b.id)-.5)*1.5,head=b.h!==undefined&&Math.hypot(b.vx,b.vz)>.004?Math.atan2(-b.vz,b.vx):b.home>=1?1.57:rest;b.h=b.h===undefined?rest:b.h+wrap(head-b.h)*Math.min(1,dt*3);
+  const k=picked===b?1.25:1;g.uniform4f(u.uAt,b.x,b.y,b.z,b.h);g.uniform3f(u.uTilt,.1*Math.sin(T*1.1+b.id),.12*Math.sin(T*.9+b.id*2),size*k);g.uniform3fv(u.uTint,COL[b.topic]);g.uniform1f(u.uLift,picked===b?.6:.3);g.drawArrays(g.TRIANGLES,0,boatN);
+  const c=COL[b.topic],pulse=b.before&&!b.home?.65+.35*Math.sin(T*5+b.id):1,big=(b.before&&!b.home?1.7:1)*(picked===b?1.7:1);dots.push(b.x,b.y+3.35*size*k,b.z,c[0]*pulse,c[1]*pulse,c[2]*pulse,3.4*big*(view==="gull"?1.5:1))}
+ dots.push(0,12.65,0,1,.8,.45,view==="lamp"?0:15);for(const x of[-5,5])dots.push(x,3.5,26,1,.75,.35,6);
+ g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.depthMask(false);use("ray",buf.ray,C);g.drawArrays(g.TRIANGLES,0,rayN);
+ g.bindBuffer(g.ARRAY_BUFFER,buf.dot);g.bufferData(g.ARRAY_BUFFER,new Float32Array(dots),g.DYNAMIC_DRAW);u=use("dot",buf.dot,C);g.uniform1f(u.uPx,H/(2*tf)*1.0);g.drawArrays(g.POINTS,0,dots.length/7);g.depthMask(true);
+ /* words that float over the sea */
+ TOPIC.forEach((t,i)=>{const e=tag("t"+i,`<span class="dot" style="background:${HUE[t.key]}"></span>${esc(t.name)}`);if(view==="gull"&&started){const a=bearing(i);pin(e,[Math.sin(a)*121,0,-Math.cos(a)*121])}else e.hidden=true});
+ const hb=tag("home","Harbour","");hb.id="home";if(started&&view!=="lamp")pin(hb,[0,2,34]);else if(started)pin(hb,[0,3,30]);else hb.hidden=true;
+ const me=tag("me",picked?`${esc(TOPIC[picked.topic].name)}`:"");if(picked&&picked.on&&started)pin(me,[picked.x,picked.y+4.8*size,picked.z],14);else me.hidden=true}
+/* ---------- choosing a boat ---------- */
+function aimAt(b){wantYaw=Math.atan2(b.x,-b.z);wantPitch=Math.max(-.62,Math.min(-.05,Math.atan2(-11.5,Math.hypot(b.x,b.z))+.03))}
+function pick(b,turn=true){picked=b;b.seen=1;if(turn)aimAt(b);slip()}
+function nearest(x,y,max){let best=null,q=max;for(const b of boats){if(!b.on)continue;const p=project([b.x,b.y+1.8,b.z]);if(!p)continue;const s=Math.hypot((p[0]-x)*cv.clientWidth,(p[1]-y)*cv.clientHeight);if(s<q){q=s;best=b}}return best}
+const order=[...boats].sort((a,b)=>b.points-a.points||b.night-a.night||a.id-b.id);let seat=-1;
+function nextUrgent(){for(let i=0;i<order.length;i++){seat=(seat+1)%order.length;const b=order[seat];if(b.on&&!b.home)return pick(b)}}
+const nightDate=n=>{const d=new Date(D.start+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})};
+const nightLabel=()=>{$("#night").textContent=nightDate(Math.min(D.nights-1,Math.floor(night)))};
+/* ---------- the slip of paper ---------- */
+const did=b=>{if(!b.reply)return"No public reply yet.";const w=b.wait===null?"The review was edited after the reply, so the wait is unknown":b.wait===0?"Answered the same day":b.wait===1?"Answered the next day":`Answered after ${b.wait} days`;return`${w}. ${{answers:"The reply answered the point.",passed_on:"The reply passed it to the team.",priority:"The reply gave a priority contact.",details_by_email:b.before&&b.wait!==null?"The reply asked them to write in, although they already had.":"The reply asked them to write in.",asks_rating:"The reply asked for a higher rating."}[b.reply]}`};
+function slip(){const b=picked,e=$("#slip");e.hidden=false;if(!b){e.innerHTML=`<h2>${saved?`${saved} brought in`:"Your watch has begun"}</h2><p>${view==="gull"?"Each colour is one topic. Boats near the lighthouse were answered in the reply. The outer ones were asked to write in.":"Drag to turn the lamp. Click a boat to hear it. The flashing ones have already written to support."}</p><div class="row"><button class="b" id="nx">Find the most urgent</button></div>`;$("#nx").onclick=nextUrgent;return}
+ const t=TOPIC[b.topic],facts=[b.pays&&"says they pay",b.before&&"has already written to support",b.helpful>1&&`${b.helpful} others found it helpful`].filter(Boolean);
+ e.innerHTML=`<h2><span class="dot" style="background:${HUE[t.key]}"></span>${esc(t.name)}</h2><p>${b.stars} star${b.stars>1?"s":""}, ${nightDate(b.night)}${facts.length?". This person "+facts.filter(f=>!/others/.test(f)).join(" and ")+(facts.some(f=>/others/.test(f))?(facts.length>1?". ":"")+facts.find(f=>/others/.test(f)):""):""}.</p><p>${did(b)}</p>${b.home?`<p class="small">Safe in harbour.</p>`:""}<div class="row">${b.home?"":`<button class="b" id="ans">Answer a call like this</button>`}<button class="b w" id="nx">Next most urgent</button></div>`.replace("This person "+". ","").replace(/This person (\d)/,"$1");
+ $("#nx").onclick=nextUrgent;if($("#ans"))$("#ans").onclick=()=>desk(b)}
+const has=(p,t)=>new RegExp(p,"i").test(t);
+function check(reply,topic,before){const R=D.reply,P=D.patterns,t=reply.trim().split(/\s+/).join(" "),o=[];if(!t)return["It is empty"];if([...t].length>R.most_characters)o.push(`It is ${[...t].length} characters; Google Play allows ${R.most_characters}`);if(!has(R.names_it[topic],t))o.push("It does not name their problem, so it could be sent to anyone");if(before&&has(P.WRITE_AGAIN,t))o.push("They already wrote to support; do not ask them to write again");if(!has(P.NEXT_STEP,t)&&!has(P.WHEN,t))o.push("It gives no next step and no time");if(before&&!has(P.WHEN,t))o.push("They have waited once already; say when they will hear back");if(has(P.STOCK,t))o.push("It uses a stock phrase");if(has(P.BLAME,t))o.push("It blames the user");if(has(P.SECRETS,t)&&!has(P.NEVER,t))o.push("It asks for something a support reply must never ask for");if(has(P.PROMISE,t))o.push("It promises a refund; only Billing can confirm one");return o}
+function desk(b){const k=TOPIC[b.topic].key,all=D.practice.filter(c=>c.topic===k),c=all.find(c=>+c.contacted_before===b.before)||all[0],e=$("#slip");
+ e.innerHTML=`<blockquote>“${esc(c.says)}”</blockquote><p class="small">Practice words, written by me. ${c.contacted_before?"This person has written before.":"First contact."}</p><label for="rep">Your public reply</label><textarea id="rep" maxlength="600"></textarea><ul id="probs"></ul><div class="row"><button class="b" id="send">Send</button><button class="b w" id="model">Show a good one</button><button class="b w" id="back">Back</button></div>`;
+ const r=$("#rep"),p=$("#probs");let tried=false;const show=()=>{const o=check(r.value,c.topic,c.contacted_before);if(!tried&&!r.value)return o;p.className=o.length?"":"ok";p.innerHTML=(o.length?o:["Ready to send"]).map(x=>`<li>${esc(x)}</li>`).join("");return o};
+ r.oninput=show;$("#model").onclick=()=>{r.value=c.model;show()};$("#back").onclick=slip;$("#send").onclick=()=>{tried=true;if(show().length){r.focus();return}b.berth=saved;saved++;b.sail=true;b.home=.001;horn();e.innerHTML=`<h2>They heard you</h2><p>The boat is turning for the harbour. ${saved===1?"One person":saved+" people"} brought in tonight.</p><div class="row"><button class="b" id="nx">Next most urgent</button><button class="b w" id="watch">Watch from above</button></div>`;$("#nx").onclick=nextUrgent;$("#watch").onclick=()=>setView("gull")};r.focus({preventScroll:true});say(c.says)}
+/* ---------- sound: sea, foghorn and a voice, off until asked for ---------- */
+let ac=null,sea=null,sound=false;
+function sea0(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=n.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*9*(1-Math.abs(i/d.length*2-1)*.3)}const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=520;const v=ac.createGain();v.gain.value=.12;const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=.12;q.gain.value=.05;o.connect(q).connect(v.gain);o.start();s.connect(f).connect(v).connect(ac.destination);s.start();sea=v}
+function horn(){if(!sound||!ac)return;for(const[f,a]of[[116,.12],[87,.14]]){const o=ac.createOscillator(),v=ac.createGain();o.type="sawtooth";o.frequency.value=f;const l=ac.createBiquadFilter();l.frequency.value=340;v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(a,ac.currentTime+.25);v.gain.setValueAtTime(a,ac.currentTime+1.4);v.gain.linearRampToValueAtTime(0,ac.currentTime+2.1);o.connect(l).connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+2.2)}}
+function say(t){if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}
+$("#snd").onclick=()=>{sound=!sound;$("#snd").setAttribute("aria-pressed",sound);if(sound){if(!sea)sea0();ac.resume()}else{ac&&ac.suspend();window.speechSynthesis&&speechSynthesis.cancel()}};
+/* ---------- controls ---------- */
+function begin(){if(started)return;started=true;$("#sea").classList.add("on");$("#intro").hidden=true;$("#name").hidden=false;$("#time").hidden=false;slip()}
+function setView(v){begin();view=v;if(!picked)slip();document.querySelectorAll("#views [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
+document.querySelectorAll("#views [data-v]").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>setView(b.dataset.v)});
+$("#start").onclick=()=>{setView("lamp");wantYaw=null;cv.focus({preventScroll:true})};
+$("#toBook").onclick=()=>$("#book").scrollIntoView();
+let drag=null;
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:0};cv.setPointerCapture(e.pointerId);cv.classList.add("held")};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.moved<5)return;wantYaw=null;if(view==="lamp"){yaw-=dx*.0032;if(e.pointerType!=="touch")pitch=Math.max(-.7,Math.min(.25,pitch+dy*.0028))}else if(view==="shore")orbit-=dx*.005;else yaw+=dx*.006};
+cv.onpointerup=cv.onpointercancel=e=>{const d=drag;drag=null;cv.classList.remove("held");if(!d||d.moved>=5||e.type!=="pointerup")return;const r=cv.getBoundingClientRect(),b=nearest((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pointerType==="touch"?46:34);if(b){begin();if(view==="shore")setView("lamp");pick(b)}};
+cv.onkeydown=e=>{const k=e.key;if(k==="ArrowLeft"||k==="ArrowRight"){wantYaw=null;yaw+=(k==="ArrowRight"?1:-1)*.06}else if(k==="ArrowUp"||k==="ArrowDown"){wantYaw=null;pitch=Math.max(-.7,Math.min(.25,pitch+(k==="ArrowUp"?1:-1)*.04))}else if(k==="n"||k==="N"){begin();nextUrgent()}else if(k==="Enter"){const b=nearest(.5,.5,260);if(b)pick(b,false)}else return;e.preventDefault();if(!started||view!=="lamp"&&k!=="n"&&k!=="N")setView("lamp")};
+$("#scrub").max=D.nights+4;$("#scrub").value=night;$("#scrub").oninput=e=>{playing=false;$("#play").textContent="Replay 65 nights";night=+e.target.value;nightLabel()};
+$("#play").textContent=`Replay ${D.nights} nights`;$("#play").onclick=()=>{playing=!playing;if(playing){if(night>=D.nights+3)night=0;picked=null;setView("gull")}$("#play").textContent=playing?"Pause":`Replay ${D.nights} nights`};nightLabel();
+/* ---------- logbook ---------- */
+const S=D.s,KIND={answers:["#e0a526","#22303c"],passed_on:["#8fb35f","#1c2a14"],priority:["#2a7086","#fff"],details_by_email:["#c3ccd0","#22303c"],"":["#b23c2f","#fff"]};
+const reasons=TOPIC.map((t,i)=>[t,i]).filter(([t])=>t.key!=="vague"&&t.key!=="praise").sort((a,b)=>(S.topics[b[0].key]||0)-(S.topics[a[0].key]||0)),most=S.topics[reasons[0][0].key];
+$("#log").innerHTML=`<h2>Almost everyone gets a reply. Few get an answer in it.</h2>
+<p>I read ${S.read} public reviews of <a href="https://play.google.com/store/apps/details?id=com.stimuler">Stimuler</a>, an English-speaking app. The support team replied to ${S.answered} of the ${S.unhappy} with one to three stars, and ${S.within_a_day} of ${S.waits_known} heard back by the next day. That is quick work.</p>
+<p>The next gain is in the words. ${S.with_a_reason} people gave a reason. ${S.reason_replies.answers} got an answer in the reply, and ${S.reason_replies.details_by_email} were asked to write in.</p>
+<div class="bars">${reasons.map(([t,i])=>`<button class="bar" data-i="${i}"><span class="t">${esc(t.name)}</span><span class="track">${Object.keys(KIND).map(k=>{const n=S.by_topic[t.key][k]||0;return n?`<i style="width:${n/most*100}%;background:${KIND[k][0]};color:${KIND[k][1]}">${n}</i>`:""}).join("")}</span></button>`).join("")}</div>
+<div class="key">${Object.keys(KIND).map(k=>`<span><i style="background:${KIND[k][0]}"></i>${esc(D.replies[k])}</span>`).join("")}</div>
+<p class="small">Choose a row to see those boats from above. ${S.topics.vague} more people gave no reason, and ${S.topics.praise} wrote kind words but left few stars.</p>
+<h2>What I would do in the first month</h2>
+<div class="steps"><div><h3>Answer the repeat writers first</h3><p>${S.contacted_before} people said support had already heard from them. Of the ${S.contacted_and_answered_after} whose reply came later, ${S.given_priority_contact} got a priority contact and ${S.told_to_write_again} were sent to the same inbox again.</p></div>
+<div><h3>Put the fix in the reply</h3><p>The difficulty setting is a good example. The team already mentions it, and it helps anyone who reads the page, not only the person who asked.</p></div>
+<div><h3>Call the people who stopped</h3><p>Lesson level is the most common reason given. Ten calls with working adults would show whether the lessons are too easy or the harder ones are hard to find.</p></div></div>
+<h2>Let the sorter read a message</h2>
+<p>It uses fixed rules. On ${S.rules.unseen} reviews it had never seen, it spotted everyone who had already written to support. It named a topic for only ${S.rules.topic_named} and got ${S.rules.named_right} of those right, so a person still reads every message.</p>
+<label for="msg">Message</label><input type="text" id="msg" value="I paid for a year, wrote to support twice, and nobody replied."><div id="read" aria-live="polite"></div>
+<details><summary>All ${S.unhappy} reviews as a table</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Points<th>Night<th>Stars<th>Topic<th>Pays<th>Wrote before<th>What the reply did</tr></thead><tbody>${order.map(b=>`<tr><td>${b.points}<td>${nightDate(b.night)}<td>${b.stars}<td>${esc(TOPIC[b.topic].name)}<td>${b.pays?"yes":""}<td>${b.before?"yes":""}<td>${esc(D.replies[b.reply])}</tr>`).join("")}</tbody></table></div></details>
+<h2>What this can and cannot tell you</h2>
+<p>Dates, stars, topics and replies are real. They were read from Google Play's public page on 22 and 23 December 2026, newest first. No names or review text are kept here, and the practice messages are my own words.</p>
+<p>I chose each topic by hand, alone, so another reader would move some. Reviews are not a fair sample of all users. A public reply that asks someone to write in may well be followed by a good private answer, which I cannot see. The points that set the order are my judgement.</p>
+<p>An independent project, not connected to Stimuler. <a href="https://github.com/harshpaswanpro/user-voice-lighthouse">Code, data and guides</a></p>`;
+document.querySelectorAll(".bar").forEach(e=>e.onclick=()=>{setView("gull");const b=order.find(b=>b.topic===+e.dataset.i&&!b.home);if(b)pick(b);$("#sea").scrollIntoView()});
+function reader(t){let topic="vague",m=0;for(const[k,ps]of Object.entries(D.rules.topics)){const n=ps.filter(p=>has(p,t)).length;if(n>m){m=n;topic=k}}const f=k=>D.rules.flags[k].some(p=>has(p,t));return{topic,contacted_before:f("contacted_before"),paid:f("paid")}}
+function score(r){const P=D.points;return(r.contacted_before?P.contacted_before:0)+(r.topic==="money"?P.money:0)+(r.paid?P.paid:0)+(r.topic==="broken"||r.topic==="tutor"?P.not_working:0)}
+const readNow=()=>{const v=$("#msg").value.trim();if(!v){$("#read").textContent="";return}const r=reader(v),t=TOPIC.find(t=>t.key===r.topic);$("#read").innerHTML=`<b>${r.topic==="vague"?"No topic found; a person should read it":esc(t.name)}</b>, ${score(r)} points${r.contacted_before?", already wrote to support":""}${r.paid?", says they pay":""}.<br>Next: ${esc(t.next)}.`};$("#msg").oninput=readNow;readNow();
+/* ---------- go ---------- */
+if(g){try{setup();cv.addEventListener("webglcontextlost",e=>{e.preventDefault();prog={}});cv.addEventListener("webglcontextrestored",setup);new IntersectionObserver(e=>{shown=e[0].isIntersecting}).observe($("#sea"));requestAnimationFrame(frame)}catch(e){console.error(e);flat()}}else flat();
+function flat(){$("#intro p").textContent="Your browser cannot draw the 3D sea. The logbook below has every review, the findings and the sorter.";$("#start").hidden=true;$("#views").hidden=true}
+</script>
+</body>
+</html>
