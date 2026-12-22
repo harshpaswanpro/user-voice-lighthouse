@@ -1,0 +1,89 @@
+{
+ "read": 600,
+ "from": "2026-10-16",
+ "to": "2026-12-21",
+ "happy": 482,
+ "unhappy": 118,
+ "answered": 117,
+ "median_wait_days": 1,
+ "within_a_day": 91,
+ "longest_wait_days": 4,
+ "waits_known": 113,
+ "with_a_reason": 80,
+ "topics": {
+  "vague": 22,
+  "lessons": 20,
+  "tutor": 19,
+  "praise": 16,
+  "price": 14,
+  "money": 13,
+  "broken": 11,
+  "idea": 3
+ },
+ "replies": {
+  "details_by_email": 71,
+  "answers": 19,
+  "asks_rating": 16,
+  "priority": 6,
+  "passed_on": 5,
+  "": 1
+ },
+ "reason_replies": {
+  "details_by_email": 50,
+  "answers": 18,
+  "priority": 6,
+  "passed_on": 5,
+  "": 1
+ },
+ "by_topic": {
+  "money": {
+   "details_by_email": 7,
+   "priority": 5,
+   "answers": 1
+  },
+  "price": {
+   "answers": 8,
+   "details_by_email": 4,
+   "": 1,
+   "passed_on": 1
+  },
+  "tutor": {
+   "details_by_email": 15,
+   "answers": 3,
+   "passed_on": 1
+  },
+  "lessons": {
+   "details_by_email": 12,
+   "answers": 6,
+   "passed_on": 1,
+   "priority": 1
+  },
+  "broken": {
+   "details_by_email": 11
+  },
+  "idea": {
+   "passed_on": 2,
+   "details_by_email": 1
+  },
+  "vague": {
+   "details_by_email": 21,
+   "answers": 1
+  },
+  "praise": {
+   "asks_rating": 16
+  }
+ },
+ "say_they_pay": 32,
+ "contacted_before": 12,
+ "contacted_and_answered_after": 9,
+ "told_to_write_again": 4,
+ "given_priority_contact": 5,
+ "rules": {
+  "unseen": 49,
+  "topic_right": 31,
+  "topic_named": 10,
+  "named_right": 8,
+  "contacted_right": 49,
+  "paid_right": 43
+ }
+}
