@@ -1,0 +1,34 @@
+# Change anything here and run `voicelight run` again.
+
+# Who is answered first. These points are my judgement, not measured. Points add up; ties go to the newest message.
+points:
+  contacted_before: 4   # they already wrote to support
+  money: 3              # a charge, refund, cancellation or missing plan
+  paid: 2               # they say they pay for the app
+  not_working: 1        # the app or the AI tutor fails
+  seen_by_many: 2       # other shoppers marked the review helpful
+seen_by_many_from: 10   # "helpful" votes that count as many
+
+# What the desk does next, and who else must know
+topics:
+  money: {name: Payments and refunds, owner: Billing, next: "Find the payment, then say what happens and by when"}
+  price: {name: Price and free limits, owner: Growth, next: "Say plainly what is free and what is not"}
+  tutor: {name: AI tutor and calls, owner: Speech team, next: "Get the phone model, time of call and what was misheard; log one bug"}
+  lessons: {name: Lesson level and content, owner: Learning team, next: "Point to Profile > Settings > difficulty, then ask what they already know"}
+  broken: {name: App not working, owner: App team, next: "Get app version, phone model and the last screen; log one bug"}
+  idea: {name: Ideas, owner: Product, next: "Thank them, log it once, and tell them if it ships"}
+  vague: {name: No reason given, owner: Support, next: "Ask one easy question, not for an essay"}
+  praise: {name: Happy words with few stars, owner: Support, next: "Thank them and ask if the star rating was a slip"}
+
+reply:
+  most_characters: 350  # Google Play's limit for a public reply
+  # A reply names the problem if it uses one of these words
+  names_it:
+    money: 'refund|payment|charge|plan|subscription|money|cancel'
+    price: 'free|price|cost|plan|premium|pay'
+    tutor: 'call|tutor|mic|hear|heard|speech|repeat|correct|score'
+    lessons: 'lesson|level|basic|beginner|difficulty|advanced|content'
+    broken: 'crash|stuck|open|load|screen|slow|clos|version|update'
+    idea: 'idea|suggest|feature|add'
+    vague: 'which|what|lesson|call|payment'
+    praise: 'thank'

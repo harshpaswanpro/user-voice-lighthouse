@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voicelight"
+version = "1.0.0"
+description = "A support desk for an English-speaking app: sort what users say, answer the most urgent first, and check every reply before it goes out"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[project.scripts]
+voicelight = "voicelight.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voicelight = ["*.html", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
