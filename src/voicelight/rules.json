@@ -1,0 +1,14 @@
+{
+  "topics": {
+    "money": ["refund", "deduct", "charged", "cobr(aron|o\\b)", "cancel", "balikin|kembalikan", "reembols", "payment (part|fail|issue|detail)", "(return|give).{0,12}my money", "(not|n.t).{0,12}show.{0,14}(subscription|premium|plan|update)", "accident(al)?ly (purchased|bought)", "रिफंड|पैसे"],
+    "price": ["expensive", "\\bprices?\\b", "free trial", "(asks?|asking|asked).{0,15}(money|subscription|payment)", "^charges", "de pago", "\\bmahal\\b", "\\bcar[oa]\\b", "comes at a cost", "every ?thing.{0,15}(paid|cost)"],
+    "tutor": ["\\bmic\\b|microphone", "recogni[sz]", "(not|n.t|never|nor).{0,20}(understand|correct)", "no entiende", "misunders", "repeat.{0,30}(same|question)", "same (sentence|question|topic)", "\\bcall\\b.{0,60}(reset|cut|minute|useless|bad|experience)", "(fake|wrong|false) (scor|correct)", "\\bscor(e|es|ing)\\b", "recording", "transcrib"],
+    "lessons": ["beginner", "\\bbasic", "\\b[ABC][12]\\b", "intermediate|advanced", "(no|not|tidak ada|gk ada).{0,10}update", "same (reading|lesson)", "outdated", "pelajaran", "no te ofrecen", "personali[sz]ed", "\\blessons?\\b", "\\bcourse", "pre.?recorded"],
+    "broken": ["\\bbugs?\\b|buggy", "crash", "stuck", "\\bslow\\b", "(not|n.t|stop|stopped) (working|open|load)|not able to (load|open)", "went wrong", "technical issue", "automatically.{0,14}clos", "unusable", "glitch", "\\bloading\\b", "(tidak|gak|ga) bisa", "take too long"],
+    "idea": ["suggest", "\\bsaran\\b", "please (add|improve)", "would be (nice|better)", "feature to", "sugeren"]
+  },
+  "flags": {
+    "contacted_before": ["(sent|send|write|wrote|written).{0,20}(mail|support|founder)", "\\be?-?mailed\\b", "\\bcontacted\\b", "reported (this|the|it)", "(no|not|n.t).{0,16}(repl(y|ied)|respon)", "already (share|sent|told|contact)", "my reports", "barely.{0,12}respon"],
+    "paid": ["\\bi( have| had)?( already)? (paid|bought|purchased|took|taken|subscribed)", "after (the )?payment", "paid for", "my (subscription|hard|\\S*1,\\d{3})", "premium (client|now)|the premium", "pro (subscription|version)", "bayar pro", "took its? subscription", "when i subscribed", "deducted|cobraron|charged me"]
+  }
+}
