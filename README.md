@@ -1,5 +1,7 @@
 # User voice lighthouse
 
+> **Who should be answered first?** 117 of 118 unhappy reviews got a reply, but only 18 of 80 replies held the answer.
+
 **When 118 unhappy users write to an English-speaking app, who should be answered first, and what should the reply say?**
 
 A support desk built on 600 real app reviews: a priority queue, a reply checker, a weekly note for the product team, and guides for calling users. It opens as a 3D lighthouse you can steer.
@@ -85,3 +87,5 @@ With Docker: `docker build -t voicelight . && docker run voicelight`
 The tests check the rules, the queue, every reply problem, the data file and the page, and fail if this README stops matching the numbers.
 
 [MIT licence](LICENSE). An independent project, not connected to Stimuler.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
